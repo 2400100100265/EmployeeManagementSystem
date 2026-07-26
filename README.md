@@ -1,212 +1,203 @@
- import java.util.*;
 
-// Employee Leave Management System
-public class EmployeeLeaveManagementSystem {
 
-    // Employee Class
-    static class Employee {
-        int empId;
-        String name;
-        int leaveBalance;
+A **Java Console-Based Employee Leave Management System** built using **Object-Oriented Programming (OOP)** and Java Collections. This application enables organizations to manage employees, process leave requests, approve or reject leaves based on available leave balance, and view employee records through a simple menu-driven interface.
 
-        Employee(int empId, String name, int leaveBalance) {
-            this.empId = empId;
-            this.name = name;
-            this.leaveBalance = leaveBalance;
-        }
-    }
+---
 
-    // Leave Request Class
-    static class LeaveRequest {
-        int requestId;
-        int empId;
-        String employeeName;
-        int leaveDays;
-        String status;
+## ✨ Features
 
-        LeaveRequest(int requestId, int empId, String employeeName, int leaveDays) {
-            this.requestId = requestId;
-            this.empId = empId;
-            this.employeeName = employeeName;
-            this.leaveDays = leaveDays;
-            this.status = "Pending";
-        }
-    }
+- 👤 Add New Employees
+- 📝 Apply for Leave
+- 📋 View All Leave Requests
+- ✅ Approve or Reject Leave Requests
+- 📊 Automatically Update Leave Balance
+- 👥 View Employee Details
+- 🖥️ Interactive Console Menu
+- ⚡ Built Using Java Collections
 
-    static Scanner sc = new Scanner(System.in);
+---
 
-    static HashMap<Integer, Employee> employees = new HashMap<>();
-    static ArrayList<LeaveRequest> leaveRequests = new ArrayList<>();
+## 🛠️ Technologies Used
 
-    static int requestCounter = 1;
+- Java
+- Object-Oriented Programming (OOP)
+- Java Collections Framework
+  - HashMap
+  - ArrayList
+- Scanner Class
+- Console-Based User Interface
 
-    // Add Employee
-    public static void addEmployee() {
-        System.out.print("Enter Employee ID: ");
-        int id = sc.nextInt();
-        sc.nextLine();
+---
 
-        System.out.print("Enter Employee Name: ");
-        String name = sc.nextLine();
+## 📂 Project Structure
 
-        System.out.print("Enter Leave Balance: ");
-        int balance = sc.nextInt();
+```
+EmployeeLeaveManagementSystem/
+│
+├── EmployeeLeaveManagementSystem.java
+└── README.md
+```
 
-        Employee emp = new Employee(id, name, balance);
-        employees.put(id, emp);
+### Classes
 
-        System.out.println("Employee Added Successfully!");
-    }
+- **Employee** – Stores employee information such as ID, name, and leave balance.
+- **LeaveRequest** – Represents a leave request with request ID, employee details, leave days, and approval status.
+- **EmployeeLeaveManagementSystem** – Contains the application logic and menu-driven interface.
 
-    // Apply Leave
-    public static void applyLeave() {
-        System.out.print("Enter Employee ID: ");
-        int id = sc.nextInt();
+---
 
-        Employee emp = employees.get(id);
+## 🚀 How to Run
 
-        if (emp == null) {
-            System.out.println("Employee Not Found!");
-            return;
-        }
+### Prerequisites
 
-        System.out.print("Enter Number of Leave Days: ");
-        int days = sc.nextInt();
+- Java JDK 8 or later
+- Any Java IDE (IntelliJ IDEA, Eclipse, VS Code) or terminal
 
-        LeaveRequest request = new LeaveRequest(
-                requestCounter++,
-                emp.empId,
-                emp.name,
-                days
-        );
+### Steps
 
-        leaveRequests.add(request);
+1. Clone the repository:
 
-        System.out.println("Leave Request Submitted Successfully!");
-    }
+```bash
+git clone https://github.com/your-username/EmployeeLeaveManagementSystem.git
+```
 
-    // View Leave Requests
-    public static void viewRequests() {
-        if (leaveRequests.isEmpty()) {
-            System.out.println("No Leave Requests Found!");
-            return;
-        }
+2. Navigate to the project folder:
 
-        System.out.println("\n===== Leave Requests =====");
+```bash
+cd EmployeeLeaveManagementSystem
+```
 
-        for (LeaveRequest lr : leaveRequests) {
-            System.out.println("Request ID : " + lr.requestId);
-            System.out.println("Employee ID: " + lr.empId);
-            System.out.println("Name       : " + lr.employeeName);
-            System.out.println("Leave Days : " + lr.leaveDays);
-            System.out.println("Status     : " + lr.status);
-            System.out.println("----------------------------");
-        }
-    }
+3. Compile the program:
 
-    // Approve Leave
-    public static void approveLeave() {
-        System.out.print("Enter Request ID to Approve: ");
-        int reqId = sc.nextInt();
+```bash
+javac EmployeeLeaveManagementSystem.java
+```
 
-        for (LeaveRequest lr : leaveRequests) {
+4. Run the application:
 
-            if (lr.requestId == reqId) {
+```bash
+java EmployeeLeaveManagementSystem
+```
 
-                if (!lr.status.equals("Pending")) {
-                    System.out.println("Request Already Processed!");
-                    return;
-                }
+---
 
-                Employee emp = employees.get(lr.empId);
+## 📋 Menu Options
 
-                if (emp.leaveBalance >= lr.leaveDays) {
-                    emp.leaveBalance -= lr.leaveDays;
-                    lr.status = "Approved";
+```
+===== Employee Leave Management System =====
 
-                    System.out.println("Leave Approved!");
-                    System.out.println("Remaining Leave Balance: "
-                            + emp.leaveBalance);
-                } else {
-                    lr.status = "Rejected";
-                    System.out.println("Insufficient Leave Balance!");
-                    System.out.println("Leave Rejected!");
-                }
+1. Add Employee
+2. Apply Leave
+3. View Leave Requests
+4. Approve/Reject Leave
+5. View Employees
+6. Exit
+```
 
-                return;
-            }
-        }
+---
 
-        System.out.println("Request Not Found!");
-    }
+## 📸 Sample Output
 
-    // View Employees
-    public static void viewEmployees() {
+```
+===== Employee Leave Management System =====
 
-        if (employees.isEmpty()) {
-            System.out.println("No Employees Found!");
-            return;
-        }
+1. Add Employee
+2. Apply Leave
+3. View Leave Requests
+4. Approve/Reject Leave
+5. View Employees
+6. Exit
 
-        System.out.println("\n===== Employee Details =====");
+Enter Your Choice: 1
 
-        for (Employee emp : employees.values()) {
-            System.out.println("Employee ID   : " + emp.empId);
-            System.out.println("Employee Name : " + emp.name);
-            System.out.println("Leave Balance : " + emp.leaveBalance);
-            System.out.println("-----------------------------");
-        }
-    }
+Enter Employee ID: 101
+Enter Employee Name: Alice Johnson
+Enter Leave Balance: 20
 
-    // Main Method
-    public static void main(String[] args) {
+Employee Added Successfully!
+```
 
-        int choice;
+### Applying for Leave
 
-        do {
-            System.out.println("\n===== Employee Leave Management System =====");
-            System.out.println("1. Add Employee");
-            System.out.println("2. Apply Leave");
-            System.out.println("3. View Leave Requests");
-            System.out.println("4. Approve/Reject Leave");
-            System.out.println("5. View Employees");
-            System.out.println("6. Exit");
+```
+Enter Employee ID: 101
+Enter Number of Leave Days: 5
 
-            System.out.print("Enter Your Choice: ");
-            choice = sc.nextInt();
+Leave Request Submitted Successfully!
+```
 
-            switch (choice) {
+### Approving Leave
 
-                case 1:
-                    addEmployee();
-                    break;
+```
+Enter Request ID to Approve: 1
 
-                case 2:
-                    applyLeave();
-                    break;
+Leave Approved!
+Remaining Leave Balance: 15
+```
 
-                case 3:
-                    viewRequests();
-                    break;
+---
 
-                case 4:
-                    approveLeave();
-                    break;
+## 🧠 Key Concepts Demonstrated
 
-                case 5:
-                    viewEmployees();
-                    break;
+- Object-Oriented Programming
+- Classes and Objects
+- Constructors
+- Encapsulation
+- Menu-Driven Programming
+- HashMap for Employee Management
+- ArrayList for Leave Requests
+- Conditional Logic
+- Input Handling with Scanner
 
-                case 6:
-                    System.out.println("Exiting System...");
-                    break;
+---
 
-                default:
-                    System.out.println("Invalid Choice!");
-            }
+## 🚀 Future Enhancements
 
-        } while (choice != 6);
+- Employee Login System
+- Admin Authentication
+- Leave Types (Casual, Sick, Earned)
+- Leave History for Each Employee
+- Search Employee by ID
+- Delete or Update Employee Details
+- Persistent Data Storage (File Handling or Database)
+- GUI using Java Swing or JavaFX
+- Spring Boot REST API Version
 
-        sc.close();
-    }
-}
+---
+
+## 🤝 Contributing
+
+Contributions are welcome!
+
+1. Fork the repository.
+2. Create a feature branch.
+
+```bash
+git checkout -b feature-name
+```
+
+3. Commit your changes.
+
+```bash
+git commit -m "Add new feature"
+```
+
+4. Push your branch.
+
+```bash
+git push origin feature-name
+```
+
+5. Open a Pull Request.
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License**. Feel free to use, modify, and distribute it for learning and personal projects.
+
+---
+
+## 👨‍💻 Author
+
+MADHVENDRA PANDEY
